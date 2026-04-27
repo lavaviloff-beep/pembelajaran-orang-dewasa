@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager Aesthetic</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+        
+        body { 
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); 
+            font-family: 'Poppins', sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+        }
+        .container { 
+            background: #fff0f5; /* Soft pastel pink */
+            padding: 30px; 
+            border-radius: 24px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+            width: 90%;
+            max-width: 400px; 
+        }
+        h2 { 
+            text-align: center; 
+            color: #8a7b8e; 
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        input[type="text"] { 
+            flex: 1; 
+            padding: 12px 15px; 
+            border: none; 
+            border-radius: 12px; 
+            outline: none; 
+            background: #ffffff;
+            color: #5a4b5e;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+        button.add-btn { 
+            padding: 12px 20px; 
+            border: none; 
+            background: #dcd0ff; /* Soft pastel purple */
+            color: #5a4b5e; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            transition: background 0.3s;
+        }
+        button.add-btn:hover { background: #cbb9f7; }
+        ul { list-style: none; padding: 0; margin: 0; }
+        li { 
+            background: white; 
+            margin-bottom: 12px; 
+            padding: 15px; 
+            border-radius: 12px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02); 
+            color: #5a4b5e;
+        }
+        .actions { display: flex; gap: 8px; }
+        button.edit, button.delete { 
+            background: none; 
+            border: none; 
+            cursor: pointer; 
+            font-size: 14px; 
+            border-radius: 8px;
+            padding: 5px 10px;
+            transition: 0.2s;
+        }
+        button.edit { color: #8ab6d6; /* Soft blue */ }
+        button.edit:hover { background: #e3f0f9; }
+        button.delete { color: #ffb3ba; /* Pastel red */ }
+        button.delete:hover { background: #ffe5e7; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Kerjaanku Hari Ini ✨</h2>
+    <div class="input-group">
+        <input type="text" id="taskInput" placeholder="Tulis kerjaan baru di sini...">
+        <button class="add-btn" onclick="addTask()">Tambah</button>
+    </div>
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+    function addTask() {
+        let input = document.getElementById("taskInput");
+        let taskText = input.value.trim();
+        
+        if (taskText === "") return;
+
+        let li = document.createElement("li");
+        
+        let span = document.createElement("span");
+        span.innerText = taskText;
+        li.appendChild(span);
+
+        let actionsDiv = document.createElement("div");
+        actionsDiv.className = "actions";
+
+        let editBtn = document.createElement("button");
+        editBtn.innerText = "✎ Edit";
+        editBtn.className = "edit";
+        editBtn.onclick = function() {
+            let newTask = prompt("Ubah kerjaanmu:", span.innerText);
+            if (newTask !== null && newTask.trim() !== "") {
+                span.innerText = newTask.trim();
+            }
+        };
+
+        let deleteBtn = document.createElement("button");
+        deleteBtn.innerText = "✖ Hapus";
+        deleteBtn.className = "delete";
+        deleteBtn.onclick = function() {
+            li.remove();
+        };
+
+        actionsDiv.appendChild(editBtn);
+        actionsDiv.appendChild(deleteBtn);
+        li.appendChild(actionsDiv);
+
+        document.getElementById("taskList").appendChild(li);
+        input.value = "";
+    }
+</script>
+
+</body>
+</html>
